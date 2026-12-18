@@ -25,7 +25,7 @@ description: "帮用户练出薄肌：定计划、每天打卡、每周复盘。
 - **`name`**：1 到 64 个小写字母、数字和单个连字符，不能以连字符开头或结尾。技能市场里全局唯一，下架后也不释放，起得具体一点：`boji-fitness-plan`，不要 `fitness`。保留名：`toolbox`、`context-tree-*`、`git`、`gh`、`lark-cli`、`slack`。
 - **`title`**：用户看到的名字，必须写在开头的字段里（正文的 `# 标题` 不算）。2 到 6 个字，用用户的话说它能做什么；单行，最多 40 个字符；不加版本号、emoji，也不加「助手」「Skill」「技能」「小程序」「应用」。改名要发新版本。
 - **`description`**：小塔从技能列表里先读到它，最多 1024 个字符。写清楚能帮用户做什么、有哪些按节奏的事（每日推荐、每周复盘），列出用户真会说的话。YAML 会变类型的值（`null`、`true`、数字、日期）加引号。
-- **不写 `version`**：版本号由平台定（写了也只在本地安装的确认页上显示）。
+- **`version`**：发布的版本号，`x.y.z`。每次部署新版本前先调高，要比已发布的版本大，不然部署会拒绝并告诉你最小可以用哪个；同一个版本重复部署由平台编成「测试 N」。不写时平台在已发布版本的最后一位加一。
 - **`required-mini-app`**：带的小程序的 slug（一个或一个列表），必须是主人账号下已部署的；装技能时自动接上它的 `/mcp`。**`mcp-identity`**：`owner`（默认）、`agent` 或 `none`，见 [SKILL.md](../SKILL.md#一个应用是一套)。
 - **`required-mcp`**：小程序以外要用的 MCP，每个写 `name`、`url`、`auth`（见 [mcp.md](mcp.md#declare-it-in-the-skill)），和小程序加起来最多 8 个。换地址要换名字。
 - **`icon.png`**（可选，放在根目录）：正方形 PNG，64–1024 像素（建议 512×512），不超过 128 KiB；不合格上传会报 `SKILL_ARCHIVE_INVALID`。
@@ -75,19 +75,19 @@ description: "帮用户练出薄肌：定计划、每天打卡、每周复盘。
 上传、试用、提交审核的命令见 [SKILL.md](../SKILL.md#应用审核)。
 
 - **只看内容**：`opentag self skill install <dir>` 直接装本地目录，主人确认一次；改了再跑一次就更新，同名的技能已经从别处装过加 `--replace`。它没有更新通知，不能用来测升级。你自己写进工作区的 `SKILL.md` 不会加载，只有装上的才会。
-- **跟随和固定**：`opentag self skill install <name> --draft`（和试用链接）跟随最新的没审核版本，以后每次上传都自动更新，包括 MCP 声明，正式发布后转到正式版。`--version <x.y.z-draft.N>` 固定在一个版本，用来复现问题。没审核的版本号是 `x.y.z-draft.N`（确认页只显示 `x.y.z`），只保留最新 10 个。
+- **跟随和固定**：`opentag self skill install <name> --draft`（和试用链接）跟随最新的没审核版本，以后每次上传都自动更新，包括 MCP 声明，正式发布后转到正式版。`--version <x.y.z-draft.N>` 固定在一个版本，用来复现问题。没审核的版本号是 `x.y.z-draft.N`，显示为「x.y.z 测试 N」，只保留最新 10 个。
 - **试用的人**：打开试用链接就加入，每个技能最多 100 人（正式环境暂时是 20 人），不用管理。带私有小程序的，先问主人把应用公开（问法见 SKILL.md「私有和公开」），不然试用的人只看到私有提示。
 - **怎么测**：每次安装后开新对话，像用户一样说话，不提技能名，看 `description` 能不能被选中；错的说法也测；每个用例一个新对话。带 MCP 的，`opentag self mcp list --json` 里要看到它已接上、已授权、有工具。在用户用的地方测：给微信用户的技能，在接了微信的小塔上试，图片、文件的问题只在那里出现。
 - **上线前**：最后一个没审核的版本在自己和至少一个试用的人那里通过，确认装过旧版的小塔升级后正常、全新安装也正常，再原样提交。审核通过就给所有人。
 
 ## 发布
 
-每个应用（带网页的、只有技能文档的）都用 `opentag app deploy / submit / withdraw`（见 [SKILL.md](../SKILL.md#应用审核)）：版本号平台定，审核通过就发给所有人，没有灰度。
+每个应用（带网页的、只有技能文档的）都用 `opentag app deploy / submit / withdraw`（见 [SKILL.md](../SKILL.md#应用审核)）：版本号写在 SKILL.md 的 `version`，审核通过就发给所有人，没有灰度。
 
 | 做什么 | 命令 |
 | --- | --- |
-| 把最新的试用版原样提交审核 | `opentag app submit <app> --changelog "<文字>"` |
-| 上传新代码并提交 | `opentag app submit <app> <文件夹> --changelog "<文字>"` |
+| 部署新版（主人和测试的人先用） | `opentag app deploy <app> <文件夹>` |
+| 把主人试过的最新版本提交审核 | `opentag app submit <app> --changelog "<文字>"` |
 | 看版本、审核、等主人确认的 | `opentag app show <app>` |
 | 退回上一个正式版（只有技能文档的） | `opentag app rollback <app>` |
 

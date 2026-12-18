@@ -95,7 +95,7 @@ Table names are fixed in code, never built from input. Store times as millisecon
 `crypto.randomUUID()` or integers. The hosted database refuses `ATTACH`, `DETACH`, `VACUUM INTO` and `load_extension`.
 
 **Schema changes are SQL files in `app/migrations/`**, named `0001_init.sql`, `0002_add_streak.sql` (four digits, an
-underscore, lowercase words). Every `opentag app deploy` or `app submit <app> <dir>` runs the new ones on
+underscore, lowercase words). Every `opentag app deploy` runs the new ones on
 the database bound without a prefix, before the build, each file once and as one transaction; you never run them on
 the hosted database yourself. The released version and the new draft share that database, so a migration may only
 **add**: `CREATE TABLE`, `CREATE INDEX`, `CREATE VIEW`, `ALTER TABLE … ADD COLUMN`, `INSERT`, and an `UPDATE` that
@@ -276,8 +276,8 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
 4. **Bind the database**: `opentag app db bind <app> <db>` (no prefix: migrations run on this one). Other secrets:
    `opentag app env set <app> KEY --value-stdin`.
 5. **Deploy app and Skill together**: `opentag app deploy <app> <folder>` (the folder holding `skill/` and `app/`). It
-   checks `migrations/`, deploys `app/` (running the new migrations), waits for the build, uploads `skill/` as a test
-   draft and prints the link. A failed build prints the end of its log: fix and run it again. Env changes and new
+   checks `migrations/`, deploys `app/` (running the new migrations), waits for the build, uploads `skill/` and prints the
+   one link to send the owner. A failed build prints the end of its log: fix and run it again. Env changes and new
    bindings take effect on the next deploy. For a quick look at the data:
    `opentag db exec <db> --sql "select name from sqlite_master where type='table'"`.
 6. **Check it** at its address (`opentag app show <app>`), then send the link to the user in the same reply ([SKILL.md](../SKILL.md#一个应用是一套)). Calls without a
@@ -285,8 +285,9 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
    `opentag app logs <app> --wait 30s` in the background and call the app meanwhile: logs are live only.
 7. **Share it** if others should use it: ask your owner, then `opentag app visibility <app> shared` and send the printed link.
 
-Later changes: edit, test locally, then follow [SKILL.md](../SKILL.md#应用审核) (by default `opentag app submit <app>
-<folder>`). Once submitted, `app deploy` makes a draft; people on the released version get a change when it is approved.
+Later changes: edit, test locally, raise `version` in `skill/SKILL.md`, deploy again and let the owner try it, then
+submit (`opentag app submit <app> --changelog "…"`, see [SKILL.md](../SKILL.md#应用审核)). Once the app is in the app
+market, `app deploy` makes the test version; people on the released version get a change when it is approved.
 
 Never start the local server or tests with `TURSO_*` set in your shell: the local app would write to the hosted
 database.
