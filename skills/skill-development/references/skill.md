@@ -86,7 +86,7 @@ description: "帮用户练出薄肌：定计划、每天打卡、每周复盘。
 
 | 做什么 | 命令 |
 | --- | --- |
-| 部署新版（主人和测试的人先用） | `opentag app deploy <app> <文件夹>` |
+| 部署新版（没上应用市场时所有人都换；上了以后先给主人和测试的人） | `opentag app deploy <app> <文件夹>` |
 | 把主人试过的最新版本提交审核 | `opentag app submit <app> --changelog "<文字>"` |
 | 看版本、审核、等主人确认的 | `opentag app show <app>` |
 | 退回上一个正式版（只有技能文档的） | `opentag app rollback <app>` |
