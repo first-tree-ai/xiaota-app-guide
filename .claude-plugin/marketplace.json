@@ -1,0 +1,12 @@
+{
+  "name": "xiaota-app-guide",
+  "owner": { "name": "First Tree" },
+  "metadata": { "description": "小塔应用开发指南：给 Claude Code 用的小塔应用开发技能" },
+  "plugins": [
+    {
+      "name": "xiaota-app-guide",
+      "source": "./",
+      "description": "小塔应用开发指南：开发、试用、上线、分享小塔应用（聊天部分、网页、工具）"
+    }
+  ]
+}

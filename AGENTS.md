@@ -1,0 +1,14 @@
+# AGENTS.md
+
+本仓库是「小塔应用开发指南」，只有一份内容：[skills/skill-development/](skills/skill-development/)。
+
+做小塔应用（聊天里用的部分、网页、小塔用的工具）之前：
+
+1. 先读 [skills/skill-development/SKILL.md](skills/skill-development/SKILL.md)。
+2. 再按需要读 `references/`：
+   - [references/skill.md](skills/skill-development/references/skill.md)：写技能文档、测试、发布、changelog、常见错误
+   - [references/mini-app.md](skills/skill-development/references/mini-app.md)：做网页（小程序）、平台托管、上线前检查
+   - [references/mcp.md](skills/skill-development/references/mcp.md)：做 MCP、身份、在技能里声明、接第三方 MCP
+   - [references/service.md](skills/skill-development/references/service.md)：聊天、网页、卡片、提醒怎样配合
+
+如果你是在别的项目里通过克隆本仓库来用它：每次开始任务前先在本仓库目录里运行 `git pull`，保证读的是最新版。
