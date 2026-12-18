@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>每日薄肌</title>
+  <link rel="icon" href="/xiaota-mark.png" />
+  <link rel="stylesheet" href="/today.css" />
+  <script src="/auth/auto.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="/xiaota-mark.png" alt="" width="23" height="23" />
+    <strong>每日薄肌</strong>
+    <button type="button" id="share" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-7 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>存图
+    </button>
+  </header>
+  <p id="status" role="status">正在读今天的记录…</p>
+  <main hidden>
+    <section class="cover">
+      <img id="scene" alt="" width="1536" height="1024" />
+      <time id="date"></time>
+      <h1 id="headline"></h1>
+    </section>
+    <details name="view" id="training">
+      <summary>
+        <span class="label">
+          <svg viewBox="0 0 24 24"><path d="m6 4 14 14M3 7l4-4m10 18 4-4M2 12l10-10m0 20 10-10M8 10l6 6 2-2-6-6z"/></svg>运动
+        </span>
+        <span id="workout"></span>
+      </summary>
+      <div class="detail" id="training-detail"></div>
+    </details>
+    <details name="view" id="diet">
+      <summary>
+        <span class="label">
+          <svg viewBox="0 0 24 24"><path d="M2 11h20a10 9 0 0 1-20 0ZM9 20h6M8 8C5 7 4 4 4 2c3 0 6 2 7 5m1 3c1-4 4-6 8-6-.2 3-2 6-4 6"/></svg>饮食
+        </span>
+        <span id="nutrition"></span>
+      </summary>
+      <div class="detail" id="diet-detail"></div>
+    </details>
+    <details name="view" id="rest">
+      <summary>
+        <span class="label">
+          <svg viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 1 1-10-11 9 9 0 0 0 10 11ZM17 3v5m-2.5-2.5h5"/></svg>睡眠
+        </span>
+        <span id="sleep"></span>
+      </summary>
+      <div class="detail" id="rest-detail"></div>
+    </details>
+    <details name="view" id="body">
+      <summary>
+        <span class="label">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-8m5 8V7M3 20h18"/></svg>身体
+        </span>
+        <span id="body-latest"></span>
+      </summary>
+      <div class="detail" id="body-detail"></div>
+    </details>
+    <details name="view" id="week">
+      <summary><span id="weekly"></span></summary>
+      <div class="detail" id="week-detail"></div>
+    </details>
+  </main>
+  <dialog id="preview" aria-label="分享图预览">
+    <img alt="分享卡片，长按保存" id="poster" />
+    <div class="actions">
+      <button type="button" id="dismiss">关闭</button>
+      <button type="button" id="switch-card">饮食卡</button>
+      <label for="photo">换照片<input type="file" accept="image/*" id="photo" /></label>
+      <a download="每日薄肌.png" id="download">下载</a>
+    </div>
+    <p id="save-hint" role="status">长按图片也可保存</p>
+  </dialog>
+  <script type="module" src="/today.js"></script>
+</body>
+</html>

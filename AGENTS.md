@@ -11,4 +11,6 @@
    - [references/mcp.md](skills/skill-development/references/mcp.md)：做 MCP、身份、在技能里声明、接第三方 MCP
    - [references/service.md](skills/skill-development/references/service.md)：聊天、网页、卡片、提醒怎样配合
 
+想看完整的应用怎么写，看 [examples/](examples/)：[小塔打卡](examples/xiaota-daka/)（简单）和[每日薄肌](examples/meiri-baoji/)（较大），都是技能 + 网页 + MCP + 数据库。
+
 如果你是在别的项目里通过克隆本仓库来用它：每次开始任务前先在本仓库目录里运行 `git pull`，保证读的是最新版。

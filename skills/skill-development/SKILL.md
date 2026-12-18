@@ -18,6 +18,8 @@ description: "帮主人做应用：开发、试用、上线、分享、提交到
 | 小程序 | 网页和数据库，给人点、看、填 | [references/mini-app.md](references/mini-app.md) |
 | MCP | 小塔调用的工具 | 下面的 [MCP](#mcp) |
 
+完整的例子：[小塔打卡](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/xiaota-daka)（简单）和[每日薄肌](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/meiri-baoji)（较大），都是技能 + 网页 + MCP + 数据库，带测试。
+
 能少做就少做：只写技能文档够用，就不做小程序和 MCP。问主人要不要一个能点开的网页（看记录、填表、点按钮），不问做技能还是小程序。
 
 **跟主人和用户只说「应用」「应用市场」**，不说技能、Skill、小程序、Mini App、MCP、技能市场、registry。要区分时说「在聊天里用的部分」「网页」，小塔用的工具不用提。上面这张表和下面的命令是给你自己看的。

@@ -1,0 +1,23 @@
+{
+  "name": "xiaota-meiri-baoji",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "hono": "^4.13.0",
+    "jose": "^6.3.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.0"
+  }
+}

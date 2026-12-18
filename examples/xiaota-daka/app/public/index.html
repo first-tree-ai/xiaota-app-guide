@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>小塔🦦打卡</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<script>
+/* boot guard (ES5): if the app fails to start — e.g. a WeChat/Feishu webview served a stale cached file —
+   show a friendly screen with a reload button instead of a blank page. Only touches our own xiaota-daka:* keys. */
+(function () {
+  var shown = false;
+  window.__boot = { ok: false };
+  function reload() { var q = location.search.replace(/[?&]r=\d+/, "").replace(/^\?/, ""); location.replace(location.pathname + "?" + (q ? q + "&" : "") + "r=" + Date.now()); }
+  function clearOurs() { try { for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf("xiaota-daka") === 0) sessionStorage.removeItem(k); } } catch (e) {} reload(); }
+  window.__bootFail = function (why) {
+    if (shown || window.__boot.ok) return; shown = true;
+    var d = document.createElement("div");
+    d.id = "bootfail";
+    d.innerHTML = '<div class="bf-card"><img src="assets/otters/otter-dizzy.webp" alt=""><b>小塔开小差了 🙈</b><span>可能是手机缓存了旧版本，点一下重新加载就好</span>' +
+      '<button id="bfReload">重新加载</button><a href="#" id="bfClear">还是打不开？清一下本机缓存再试</a><small>' + String(why || "").slice(0, 80).replace(/</g, "&lt;") + '</small></div>';
+    (document.body || document.documentElement).appendChild(d);
+    document.getElementById("bfReload").onclick = reload;
+    document.getElementById("bfClear").onclick = function (e) { e.preventDefault(); if (confirm("清一下本机缓存再打开？你的待办和打卡存在小塔那边，不会丢。")) clearOurs(); };
+  };
+  window.addEventListener("error", function (e) { if (!window.__boot.ok) window.__bootFail(e && e.message); });
+  window.addEventListener("load", function () { setTimeout(function () { if (!window.__boot.ok) window.__bootFail("没有启动"); }, 800); });
+})();
+</script>
+<style>
+#bootfail{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fffbea;font-family:-apple-system,"PingFang SC",sans-serif}
+#bootfail .bf-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 24px;text-align:center;max-width:300px}
+#bootfail img{width:120px;height:120px;border-radius:28px;background:#FDCC03}
+#bootfail b{font-size:20px;color:#2b2118}#bootfail span{font-size:14px;color:#8c7f70;line-height:1.5}
+#bootfail button{margin-top:8px;border:0;border-radius:14px;background:#FDCC03;font-size:17px;font-weight:700;padding:14px 40px;min-height:50px}
+#bootfail a{font-size:13px;color:#8a5a00;margin-top:4px}#bootfail small{font-size:11px;color:#c9bda5;margin-top:6px;word-break:break-all}
+</style>
+<script src="/auth/auto.js"></script>
+<link rel="icon" href="assets/xiaota-mark-96.png">
+<link rel="preload" href="assets/otters/otter-default.webp" as="image">
+<link rel="preload" href="assets/otters/otter-wave.webp" as="image">
+<link rel="preload" href="assets/otters/otter-star.webp" as="image">
+<link rel="preload" href="assets/otters/otter-heart.webp" as="image">
+<link rel="stylesheet" href="base.css?v=dfa2be46d7">
+<link rel="stylesheet" href="app.css?v=2fb6ba668e">
+<link rel="stylesheet" href="v2.css?v=e5be5adc56">
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ① 今天 -->
+<section class="screen on" id="s-today">
+ <div class="status"><span class="clock">--:--</span><span class="icons"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span style="font-size:13px">5G</span><span class="bat"><i></i></span></span></div>
+ <div class="wxbar"><span class="wxt">小塔🦦打卡</span><button class="caps" data-menu aria-label="更多">•••<span style="color:#ddd">|</span>◉</button></div>
+ <main class="page">
+  <div class="head"><div class="brand"><img src="assets/xiaota-mark-96.png" alt=""><span class="wordmark">小塔</span></div>
+   <div class="head-r"><div class="date" id="todayDate"></div><button class="hdr-more" data-menu aria-label="更多">⋯</button></div></div>
+  <div class="hero"><div class="owrap" data-otter="72"></div><div class="bubble" id="todaySay"></div></div>
+  <div id="todayBody"></div>
+ </main>
+</section>
+
+<!-- ② 打卡 -->
+<section class="screen" id="s-habits">
+ <div class="status"><span class="clock">--:--</span><span class="icons"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span style="font-size:13px">5G</span><span class="bat"><i></i></span></span></div>
+ <div class="wxbar"><span class="wxt">小塔🦦打卡</span><button class="caps" data-menu aria-label="更多">•••<span style="color:#ddd">|</span>◉</button></div>
+ <main class="page">
+  <div class="hero" style="margin-top:6px"><div class="owrap" data-otter="64" data-pose="music"></div><div class="bubble" id="habitSay"></div></div>
+  <div id="habitsBody"></div>
+ </main>
+</section>
+
+<!-- ③ 记录 -->
+<section class="screen" id="s-week">
+ <div class="status"><span class="clock">--:--</span><span class="icons"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span style="font-size:13px">5G</span><span class="bat"><i></i></span></span></div>
+ <div class="wxbar"><span class="wxt">小塔🦦打卡</span><button class="caps" data-menu aria-label="更多">•••<span style="color:#ddd">|</span>◉</button></div>
+ <main class="page">
+  <div class="wknav"><button class="ar" id="wkPrev" aria-label="上一周">‹</button><span id="wkLabel"></span><button class="ar" id="wkNext" aria-label="下一周">›</button></div>
+  <div id="weekBody"></div>
+ </main>
+</section>
+
+<!-- ④ 从提醒点进来 -->
+<section class="screen" id="s-single">
+ <div class="status"><span class="clock">--:--</span><span class="icons"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span style="font-size:13px">5G</span><span class="bat"><i></i></span></span></div>
+ <div class="wxbar"><span class="back" data-go="today">‹</span><span class="wxt">小塔提醒</span><button class="caps" data-menu aria-label="更多">•••<span style="color:#ddd">|</span>◉</button></div>
+ <main class="page">
+  <div style="display:flex;justify-content:center;margin-top:4px"><div class="brand"><img src="assets/xiaota-mark-96.png" alt=""><span class="wordmark">小塔</span></div></div>
+  <div class="hero4"><div class="owrap" data-otter="136"></div><br><span class="bub" id="singleSay"></span></div>
+  <div class="card task" id="singleCard"></div>
+  <div class="all" data-go="today">看今天全部 ›</div>
+ </main>
+</section>
+
+<nav class="tabbar" id="tabbar">
+ <div class="tab on" data-go="today"><span class="ic">☀️</span>今天</div>
+ <div class="tab" data-go="habits"><span class="ic">🔥</span>打卡</div>
+ <div class="tab" data-go="week"><span class="ic">📅</span>记录</div>
+ <div class="tab plus" data-sheet><span class="ic">＋</span>补录</div>
+</nav>
+<div class="homebar"></div>
+
+<!-- push banner: shown when one of her reminders comes due while the page is open -->
+<div class="push" id="push"><img src="assets/xiaota-mark-96.png" alt=""><div><b>小塔</b><span id="pushText"></span></div><small>现在</small></div>
+
+<!-- 补录 sheet -->
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet">
+ <div class="grab"></div>
+ <div class="sh-head"><div class="owrap" data-otter="44" data-pose="read"></div><div><h2>补录</h2><p>之前做了但忘记点？放张照片或写两句，我帮你记上</p></div></div>
+ <div class="sh-lbl">补哪一条</div>
+ <div class="picks" id="picks"></div>
+ <div class="sh-lbl">证据（照片或文字，有一样就行）</div>
+ <div class="ev" id="evBox">
+  <div class="ev-btns">
+   <label class="evb" for="evCam">📷 拍照</label><input id="evCam" class="vh" type="file" accept="image/*" capture="environment">
+   <label class="evb" for="evLib">🖼️ 选截图 / 相册</label><input id="evLib" class="vh" type="file" accept="image/*">
+  </div>
+  <div class="ev-thumb" id="evThumb"><img alt="证据照片"><button class="ev-x" id="evX" aria-label="删掉照片">✕</button></div>
+  <textarea id="evText" maxlength="80" rows="2" placeholder="或者写两句当时做了什么，比如「晚上 8 点在小区跑了 3 公里」"></textarea>
+ </div>
+ <div class="need">放张照片，或者写 5 个字以上，就能记上啦</div>
+ <button class="ev-demo" id="evDemo" type="button">电脑上试？用一张示例图</button>
+ <div class="allset">都补齐啦～ 最近没有要补的 ✨</div>
+ <button class="btn sh-go" id="shGo" disabled>记上</button>
+</div>
+
+<div class="cpop" id="pop"><div class="pop-card" id="popCard"><div class="pop-fig" id="popFig"><img src="assets/otters/otter-star.webp" alt="小塔"></div><div class="pop-line" id="popLine"></div></div></div>
+<div class="sheet info" id="info"><div class="grab"></div><button class="info-x" aria-label="关闭">✕</button><div id="infoBody"></div></div>
+
+<!-- add / edit 打卡 -->
+<div class="sheet hsheet modal" id="habitSheet"><button class="info-x m-x" data-mclose aria-label="关闭">✕</button>
+ <div class="sh-head m-head"><span class="pose-ic hs-prev" id="hsPrev" style="--s:64px"><img src="assets/otters/otter-default.webp" alt=""></span><div><h2 id="hsTitle">加个新打卡</h2><p id="hsHint">先起个名字～</p></div></div>
+ <input id="hsName" maxlength="12" placeholder="打卡叫什么？比如：读 10 页书" autocomplete="off">
+ <div class="chips" id="hsChips"></div>
+ <div class="sh-lbl">多久一次</div>
+ <div class="seg" id="hsFreq"><button data-freq="daily">每天</button><button data-freq="weekly">每周 N 次</button></div>
+ <div class="step" id="hsStep"><button id="hsMinus" aria-label="少一次">−</button><span>每周 <b id="hsN">3</b> 次</span><button id="hsPlus" aria-label="多一次">＋</button></div>
+ <div class="sh-lbl">要不要提醒（可选）</div>
+ <div class="seg" id="hsRemind"><button data-r="none">不提醒</button><button data-r="on">定个时间</button></div>
+ <input type="time" id="hsTime" class="off">
+ <div class="sh-lbl">陪你的小塔 <small id="hsPoseHint">按名字自动选，点一下可以换</small></div>
+ <div class="opick" id="hsPose"></div>
+ <div class="hs-acts"><button class="btn ghost" id="hsCancel">算了</button><button class="btn" id="hsSave" disabled>加上</button></div>
+</div>
+
+<!-- add / edit to-do (also 重新约个时间) -->
+<div class="sheet tsheet modal" id="todoSheet"><button class="info-x m-x" data-mclose aria-label="关闭">✕</button>
+ <div class="sh-head m-head"><span class="pose-ic hs-prev" id="tsPrev" style="--s:64px"><img src="assets/otters/otter-default.webp" alt=""></span><div><h2 id="tsTitle">加一件事</h2><p id="tsSub">记下来，到点我喊你</p></div></div>
+ <input id="tsName" maxlength="24" placeholder="要做什么？比如：给物业打电话报修" autocomplete="off">
+ <div class="sh-lbl" id="tsWhen">什么时候（可选）</div>
+ <div class="seg seg4" id="tsDay"><button data-day="any">随时</button><button data-day="today">今天</button><button data-day="tmr">明天</button><button data-day="date">选日期</button></div>
+ <input type="date" id="tsDate" class="off">
+ <input type="time" id="tsTime" class="off">
+ <div class="tgl-row" id="tsRemindRow"><div><b>提醒我</b><small id="tsRemindHint"></small></div><button class="tgl" id="tsRemind" aria-label="提醒我"><i></i></button></div>
+ <input id="tsNote" maxlength="40" placeholder="备注（可选），比如：报修电话 6688 1234" autocomplete="off">
+ <div class="sh-lbl">陪你的小塔 <small>按名字自动选，点一下可以换</small></div>
+ <div class="opick" id="tsPose"></div>
+ <div class="hs-acts"><button class="btn ghost" id="tsCancel">算了</button><button class="btn" id="tsSave" disabled>记下</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="fx" id="fx"></div>
+</div>
+<script src="app.js?v=96da6e0612"></script>
+</body>
+</html>

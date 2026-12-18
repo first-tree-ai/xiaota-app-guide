@@ -1,0 +1,129 @@
+/* v2: data-driven prototype (empty states, presets, otter picker, week navigation) */
+button.caps{font:inherit;cursor:pointer}
+.head-r{display:flex;align-items:center;gap:6px}
+.hdr-more{display:none;width:40px;height:40px;border:0;background:transparent;font-size:20px;color:var(--muted);border-radius:12px;cursor:pointer}
+.hdr-more:active{background:#f6efdc}
+@media (max-width:500px){body:not(.rec) .hdr-more{display:block}}
+
+/* empty states: otter + one line + a clear action */
+.card.empty{display:flex;align-items:center;gap:14px;padding:18px 16px;flex-wrap:wrap}
+.card.empty .empty-t{flex:1;min-width:150px}
+.card.empty .empty-t b{display:block;font-size:17px}
+.card.empty .empty-t span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.card.empty .btn{width:100%;min-height:48px;font-size:16px;margin-top:2px}
+.card.empty.slim{padding:14px 16px}
+.card.empty.slim .btn{width:auto;margin-left:auto;min-height:44px}
+.card.empty.go-habits{cursor:pointer}
+.card.empty .chev{font-size:22px;color:var(--amber);margin-left:auto}
+
+/* preset grid on an empty 打卡 page */
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;border-radius:18px;background:#fff;box-shadow:0 2px 12px rgb(138 90 0/.07);padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:108px;transition:transform .15s}
+.preset:active{transform:scale(.96)}
+.preset b{font-size:15px;margin-top:4px}
+.preset small{font-size:12px;color:var(--muted)}
+.chips.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 2px 12px}
+.chips.quick .q-lbl{font-size:12px;color:var(--muted);margin-right:2px}
+.chips.quick button{min-height:36px}
+.chips button.on{background:var(--yellow);color:var(--ink)}
+
+/* to-do rows: small otter avatar */
+.row .pose-ic.ava{--s:30px;border-radius:9px}
+.row.done .pose-ic.ava{opacity:.55;filter:grayscale(.3)}
+.row .tname{position:relative;display:inline-block}
+#overdue .tname[data-open]{text-decoration:underline dotted #e0a050;text-underline-offset:3px;cursor:pointer}
+.row .t{min-width:0}
+.row .t .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overdue .row{padding-bottom:6px}
+.acts{padding-left:58px}
+@media (max-width:380px){.acts{padding-left:16px}}
+.hb{min-width:28%}
+.hb .tname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.warn{font-size:12.5px;color:#c2410c;margin-top:6px}
+
+/* otter picker */
+.sh-lbl small{font-weight:400;color:#b3a891;margin-left:4px}
+.opick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.opick::-webkit-scrollbar{display:none}
+.op{flex:none;width:44px;height:44px;border-radius:13px;border:0;background:#FDCC03;padding:0;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s,transform .15s;opacity:.55}
+.op img{position:absolute;left:-10%;top:2%;width:120%;height:120%}
+.op.on{opacity:1;box-shadow:0 0 0 3px #fffdf6,0 0 0 5px var(--amber);transform:scale(1.04)}
+.modal .opick{margin-bottom:2px}
+
+/* 记录 week navigation */
+.wknav{gap:6px}
+.wknav .ar{border:0;font:inherit;font-size:20px;cursor:pointer;width:40px;height:40px}
+.wknav .ar:disabled{color:#d8ccb0;cursor:default}
+#wkLabel{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.wklbl{border:0;background:transparent;font:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip-back{border:0;font:inherit;font-size:12px;font-weight:600;color:var(--amber);background:var(--soft);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:28px}
+.dcol .n .pl{color:#b3a891}
+.mini .plan-tag{margin-left:6px;font-size:10.5px;color:#a08a5c;background:#f6f0e0;border-radius:6px;padding:0 5px}
+.mini.hk{color:#6b4a00}
+.hr .nm{display:flex;align-items:center;gap:4px}
+.hr .nm .pose-ic{border-radius:6px}
+.ig-row .pose-ic{border-radius:7px}
+.pick .pose-ic{border-radius:8px;margin-right:-2px}
+.pick .pk-n{flex:none;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picks{max-height:196px;overflow-y:auto;scrollbar-width:none}
+.sheet.empty .picks{display:none}
+.st.miss .pose-ic{visibility:visible}
+/* 今天: 今日待办 is the group, 已过点 / 接下来 / 明天 / 以后 sit under it */
+.sec.todo-h,.sec.habit-h{font-size:15px;color:var(--ink);margin:16px 4px 8px;font-weight:700}
+.sec.todo-h .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--yellow);font-size:12px;font-weight:700;color:var(--ink)}
+.subsec{font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 6px 6px;padding-left:8px;border-left:3px solid #f0dfa8}
+.subsec.od{color:#c2410c;border-left-color:#ffc98a}
+.mini.od .plan-tag{background:#fff0e0;color:#c2410c}
+.card.overdue{max-height:none;opacity:1;transform:none}
+/* 记录 calendar picker */
+.wklbl .cal-ic{font-size:11px;color:var(--amber);margin-left:4px;vertical-align:2px}
+.cal{margin-top:4px;touch-action:pan-y}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-h b{font-size:17px}
+.cal-h .ar{width:44px;height:44px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgb(138 90 0/.08);color:var(--amber);font-size:20px;cursor:pointer}
+.cal-h .ar:disabled{color:#d8ccb0}
+.cal-wd,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal-wd span{font-size:12px;color:var(--muted);padding:4px 0}
+.cd{position:relative;border:0;background:transparent;height:44px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;border-radius:12px;padding:0}
+.cd span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%}
+.cd.out{color:#cfc4ac}
+.cd.insel{background:#fff6d1}
+.cd.insel:first-child,.cd.insel:nth-child(7n+1){border-radius:12px 0 0 12px}
+.cd.today span{box-shadow:0 0 0 2px var(--amber);font-weight:700}
+.cd.sel span{background:var(--yellow);font-weight:700}
+.cd:disabled{opacity:.3;cursor:default}
+.cd .cdot,.cal-f .cdot{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e6a800}
+.cd.has-miss .cdot,.cal-f .d2{background:#ef8a80}
+.cd.has-plan .cdot,.cal-f .d3{background:#cdbf9f}
+.cal-f{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.cal-f .lg{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.cal-f .cdot{position:static;display:inline-block;margin:0 0 0 6px}
+.cal-f .btn{min-height:40px;padding:8px 20px}
+
+/* in-page title (19:27): 今天 header always shows 小塔🦦打卡; other tabs get a compact title in plain mobile browsers only */
+.brand .wm-otter,.ptitle .wm-otter{font-size:20px;margin:0 1px 0 2px}
+.brand .wm-sub,.ptitle .wm-sub{font-size:20px;font-weight:800;color:var(--amber);letter-spacing:.04em}
+.ptitle{display:none;align-items:center;justify-content:center;gap:4px;margin:6px 0 4px}
+.ptitle img{width:24px;height:24px;border-radius:7px}
+.ptitle .wordmark{font-size:20px}.ptitle .wm-sub,.ptitle .wm-otter{font-size:16px}
+@media (max-width:500px){body:not(.rec):not(.inapp) .ptitle{display:flex}}
+/* otter picker: collapsed to the current pick; 换一个 opens a grid */
+.opick{display:block;overflow:visible;margin:0;padding:0}
+.op-cur{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 8px 6px 6px;box-shadow:0 0 0 1px #efe5c9}
+.op-cur .pose-ic{border-radius:10px}
+.op-lbl{flex:1;font-size:14px;color:var(--muted)}
+.op-change{border:0;background:var(--soft);color:var(--amber);font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:0 14px;min-height:36px;cursor:pointer}
+.op-grid{display:none;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.opick.open .op-grid{display:grid}
+.opick.open .op-cur{display:none}
+.op-grid .op{width:auto;height:40px;opacity:.6}
+.op-grid .op.on{opacity:1}
+.op-auto{background:#fff!important;box-shadow:0 0 0 1px #eadfc2;font:inherit;font-size:12px;font-weight:700;color:var(--amber);opacity:1!important}
+/* 19:50: no in-page title bar in any browser; WeChat/Feishu show document.title (小塔🦦打卡) in their own bar */
+.ptitle{display:none!important}
+/* server-backed states: loading, retry, login */
+.card.empty.loading .pose-ic{animation:dk-breathe 1.4s ease-in-out infinite}
+@keyframes dk-breathe{50%{transform:scale(.94);opacity:.75}}
+.card.empty.retry{width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card.empty.login a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.card.empty.login .login-hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin:4px 0 0}

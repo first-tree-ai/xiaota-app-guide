@@ -50,6 +50,9 @@ my-app/
         └── migrate-local.js # applies migrations/*.sql to local.db once each, for local development only
 ```
 
+Two complete apps follow this layout: [xiaota-daka](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/xiaota-daka) (reminders and habit check-ins, small) and
+[meiri-baoji](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/meiri-baoji) (workouts, meals, sleep and a leaderboard, larger, four migrations).
+
 `package.json`:
 
 ```json

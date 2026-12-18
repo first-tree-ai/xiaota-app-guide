@@ -11,6 +11,15 @@
 - `references/service.md`：聊天、网页、卡片、提醒怎样配合
 - `CHANGELOG.md`：每一版改了什么
 
+## 示例应用
+
+[examples/](examples/) 里有两个完整的小塔应用，每个都有聊天里用的部分（技能）、网页、小塔用的工具（MCP）和数据库，可以照着做，也可以复制改名后让你的小塔部署：
+
+- [小塔打卡](examples/xiaota-daka/)：提醒备忘 + 习惯打卡。结构简单，适合第一次看。
+- [每日薄肌](examples/meiri-baoji/)：运动、饮食、睡眠记录和运动榜。技能拆成多份 references，聊天里出图，迁移一版一版加。
+
+每个示例的 README 写了它展示什么、本地怎么跑、怎样交给小塔部署。
+
 ## 部署、试用、发布交给你的小塔
 
 指南里的 `opentag` 命令（`opentag app deploy`、`opentag app submit` 等）只在小塔上能运行，你的电脑上没有这个命令，也不用装。分工是：你用 Claude Code、Codex 或 ChatGPT 写代码、在本地测试；部署、试用、发布由你自己的小塔来做。小塔预装了同一份「小塔应用开发指南」。
@@ -80,6 +89,7 @@ ChatGPT 不会自动更新：看到 `CHANGELOG.md` 有新版本时，重新下�
 **Xiaota App Guide** is an [Agent Skill](https://agentskills.io/specification) that teaches coding agents (Claude Code, Codex, ChatGPT) to build apps for 小塔 (Xiaota): a chat part (Skill), an optional web page (Mini App) and tools (MCP), all hosted by the platform. The guide lives in `skills/skill-development/` (written mostly in Chinese; `references/mini-app.md` and `references/mcp.md` are in English).
 
 - **No `opentag` CLI on your machine:** you write and test the app locally; your own 小塔 runs `opentag app deploy` / `opentag app submit`. Give it the folder (a local path if 小塔 runs on your computer, or a Git repository it can pull), then ask it to deploy, and later to submit to the app market.
+- **Examples:** `examples/xiaota-daka` (reminders + habit check-ins) and `examples/meiri-baoji` (workouts, meals, sleep, leaderboard) are complete apps: Skill, web page, MCP and database migrations, with tests.
 - **Claude Code:** `/plugin marketplace add first-tree-ai/xiaota-app-guide`, then `/plugin install xiaota-app-guide@xiaota-app-guide`. Turn on auto-update once: `/plugin` → Marketplaces → `xiaota-app-guide` → Enable auto-update.
 - **Codex:** clone the repo, reference `skills/skill-development/SKILL.md` from your project's `AGENTS.md`, and run `git pull` in the clone before each task.
 - **ChatGPT:** upload `SKILL.md` and `references/*.md` to a Project; re-upload when `CHANGELOG.md` shows a new version.

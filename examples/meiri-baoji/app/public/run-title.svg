@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="112" viewBox="0 0 394 112">
+  <title>ALL IN.</title>
+  <g transform="translate(24 1) skewX(-12)" fill="#fff9ef">
+    <path fill-rule="evenodd" d="M0 110 25 0H69L78 110H48L47 91H32L29 110ZM35 69H46L44 24Z"/>
+    <path id="l" d="M82 110V0h30v84h24v26Z"/>
+    <path d="M140 110V0h30v84h24v26Z M220 0h30v110h-30Z M258 110V0h28l19 52V0h26v110h-27l-20-54v54Z"/>
+    <path fill="#ff381c" d="M339 83h28v27h-28Z"/>
+  </g>
+</svg>

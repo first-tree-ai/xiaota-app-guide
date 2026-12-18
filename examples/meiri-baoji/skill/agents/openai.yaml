@@ -1,0 +1,6 @@
+interface:
+  display_name: "每日薄肌"
+  short_description: "运动、营养与恢复，聊着就能记"
+  default_prompt: "用 $meiri-baoji 看看今天的运动、饮食和恢复，给我一个适合今天的建议。"
+policy:
+  allow_implicit_invocation: true
