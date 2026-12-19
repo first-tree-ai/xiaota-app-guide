@@ -7,9 +7,12 @@
 1. 先读 [skills/skill-development/SKILL.md](skills/skill-development/SKILL.md)。
 2. 再按需要读 `references/`：
    - [references/skill.md](skills/skill-development/references/skill.md)：写技能文档、测试、发布、changelog、常见错误
-   - [references/mini-app.md](skills/skill-development/references/mini-app.md)：做网页（小程序）、平台托管、上线前检查
+   - [references/mini-app.md](skills/skill-development/references/mini-app.md)：做网页、平台托管、上线前检查
    - [references/mcp.md](skills/skill-development/references/mcp.md)：做 MCP、身份、在技能里声明、接第三方 MCP
    - [references/service.md](skills/skill-development/references/service.md)：聊天、网页、卡片、提醒怎样配合
+   - [references/other-agents.md](skills/skill-development/references/other-agents.md)：用 Codex、DeepSeek 等其他 Agent 做，代码同步到 GitHub，交给小塔部署和提交
+
+`opentag` 命令只有小塔能运行，你这里没有，也不要装。写好、测好以后把代码推到 GitHub（或用别的办法交给主人），由主人的小塔部署和提交。
 
 想看完整的应用怎么写，看 [examples/](examples/)：[小塔打卡](examples/xiaota-daka/)（简单）和[每日薄肌](examples/meiri-baoji/)（较大），都是技能 + 网页 + MCP + 数据库。
 

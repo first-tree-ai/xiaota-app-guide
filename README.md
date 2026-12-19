@@ -1,6 +1,6 @@
 # 小塔应用开发指南
 
-给 AI 编程助手（Claude Code、Codex、ChatGPT 等）用的小塔应用开发指南。一个小塔应用可以包括聊天里用的部分（技能）、网页（小程序）和小塔用的工具（MCP），由小塔平台托管，不需要自己的服务器、Vercel 或数据库账号。
+给 AI 编程助手（Claude Code、Codex、DeepSeek 等）用的小塔应用开发指南。一个小塔应用可以包括聊天里用的部分（技能）、网页和小塔用的工具（MCP），由小塔平台托管，不需要自己的服务器、Vercel 或数据库账号。
 
 指南本身就是一个 [Agent Skill](https://agentskills.io/specification)，在 [skills/skill-development/](skills/skill-development/)：
 
@@ -9,6 +9,7 @@
 - `references/mini-app.md`：做网页、数据库、身份、上线前检查
 - `references/mcp.md`：做 MCP、身份、接第三方 MCP
 - `references/service.md`：聊天、网页、卡片、提醒怎样配合
+- `references/other-agents.md`：用 Codex、DeepSeek 等其他 Agent 做，同步代码，交给小塔部署和提交
 - `CHANGELOG.md`：每一版改了什么
 
 ## 示例应用
@@ -20,18 +21,17 @@
 
 每个示例的 README 写了它展示什么、本地怎么跑、怎样交给小塔部署。
 
-## 部署、试用、发布交给你的小塔
+## 用 Codex、DeepSeek 等其他 Agent 做
 
-指南里的 `opentag` 命令（`opentag app deploy`、`opentag app submit` 等）只在小塔上能运行，你的电脑上没有这个命令，也不用装。分工是：你用 Claude Code、Codex 或 ChatGPT 写代码、在本地测试；部署、试用、发布由你自己的小塔来做。小塔预装了同一份「小塔应用开发指南」。
+Codex（ChatGPT 里写代码用的也是它）、DeepSeek 等编程 Agent 装上这份指南、照着做，就能做小塔应用。指南里的 `opentag` 命令只有小塔能运行，你的电脑上没有，也不用装：其他 Agent 负责写代码和本地测试，部署、试用、提交由你自己的小塔来做。
 
-1. **写好应用文件夹**，按指南的结构：只在聊天里用的放 `my-app/skill/SKILL.md`；带网页的再加 `my-app/app/`。带网页的先在本地跑通（`npm install`、`npm run migrate`、`npm run dev`，打开 `http://localhost:3000`）。
-2. **把文件夹交给小塔**：
-   - 小塔装在你自己的电脑上：把文件夹的完整路径告诉它。
-   - 小塔在云端：把代码放进小塔能拉取的 Git 仓库（公开仓库，或你给它开了访问权限的仓库），把仓库地址发给它。
-3. **部署**：在聊天里跟小塔说「把这个文件夹部署成应用」。小塔会运行 `opentag app deploy`，把应用链接发给你。
-4. **试用**：点开链接自己用。要发给朋友试，小塔会先问你要不要把应用公开。
-5. **发布**：说「提交到应用市场」。小塔会运行 `opentag app submit`，你在确认页点确认；审核通过后上架，谁都能搜到、安装。
-6. **以后更新**：改好代码，再交给小塔，说「更新这个应用」。审核通过后，装过的人一起换到新版。
+1. **给 Agent 装上指南**：技能文件夹是本仓库的 [skills/skill-development/](skills/skill-development/)。Codex 读 `~/.agents/skills/` 和项目里的 `.agents/skills/`；DeepSeek 跟着你用的编程 Agent 走（DeepSeek Harness，或在 Claude Code、Codex 里填 DeepSeek 的 key）。最省事的是把下面这段发给它：「把 https://github.com/first-tree-ai/xiaota-app-guide 克隆到 ~/xiaota-app-guide，把 skills/skill-development 装成你能用的技能，装好告诉我技能名。」
+2. **让它做**：说清你要什么应用，让它先读指南、按指南的文件夹结构写、本地跑通测试。
+3. **同步代码**：推荐推到 GitHub 仓库（可以是私有的）。别的办法也行，只要小塔拿到最新代码：小塔在你电脑上就告诉它文件夹路径，或把压缩包发到聊天里。
+4. **交给小塔**：跟小塔说「连接 GitHub」，确认并登录一次；再说「从 <仓库地址> 拉最新代码，部署成应用」。小塔把试用链接发给你。
+5. **发布**：试用满意了说「提交到应用市场」，在确认页点确认；审核通过后上架。以后更新：让 Agent 改好推上去，跟小塔说「拉最新代码，更新这个应用」。
+
+每一步的详细做法和可以直接复制的提示词，见 [references/other-agents.md](skills/skill-development/references/other-agents.md)。
 
 密码、token、API key 不要写进代码或发在聊天里。应用要用的密钥，让小塔用 `opentag app env set` 存到平台上，它会告诉你怎么安全地填。
 
@@ -55,41 +55,17 @@
 
 打开后，Claude Code 每次启动都会检查新版并自动更新插件（更新后按提示重启生效）。想马上更新，运行 `/plugin marketplace update xiaota-app-guide`。
 
-## 在 Codex 里用
-
-```sh
-git clone https://github.com/first-tree-ai/xiaota-app-guide.git ~/xiaota-app-guide
-```
-
-在你项目的 `AGENTS.md` 里加上：
-
-```markdown
-## 小塔应用
-做小塔应用前，先在 ~/xiaota-app-guide 运行 `git pull`，再读 ~/xiaota-app-guide/skills/skill-development/SKILL.md，按需要读同目录 references/ 里的文件。
-```
-
-这样每次任务都先更新到最新版。
-
-## 在 ChatGPT 里用
-
-1. 下载本仓库（GitHub 页面 Code → Download ZIP），解压。
-2. 新建一个 Project，把 `skills/skill-development/` 里的 `SKILL.md` 和 `references/*.md` 上传到 Project 的文件里。
-3. 在 Project 说明里写：「做小塔应用时，先读 SKILL.md，按需要读 references 里的文件。」
-
-ChatGPT 不会自动更新：看到 `CHANGELOG.md` 有新版本时，重新下载并替换 Project 里的文件。
-
 ## 保持最新
 
-小塔平台会变，指南跟着改。以本仓库 `main` 分支为准：Claude Code 打开自动更新，Codex 每次任务前 `git pull`，ChatGPT 定期重新上传。
+小塔平台会变，指南跟着改。以本仓库 `main` 分支为准：Claude Code 打开自动更新，其他 Agent 每次做小塔应用前在克隆目录里 `git pull`。
 
 ---
 
 ## English
 
-**Xiaota App Guide** is an [Agent Skill](https://agentskills.io/specification) that teaches coding agents (Claude Code, Codex, ChatGPT) to build apps for 小塔 (Xiaota): a chat part (Skill), an optional web page (Mini App) and tools (MCP), all hosted by the platform. The guide lives in `skills/skill-development/` (written mostly in Chinese; `references/mini-app.md` and `references/mcp.md` are in English).
+**Xiaota App Guide** is an [Agent Skill](https://agentskills.io/specification) that teaches coding agents (Claude Code, Codex, DeepSeek and others) to build apps for 小塔 (Xiaota): a chat part (Skill), an optional web page and tools (MCP), all hosted by the platform. The guide lives in `skills/skill-development/` (written mostly in Chinese; `references/mini-app.md` and `references/mcp.md` are in English).
 
-- **No `opentag` CLI on your machine:** you write and test the app locally; your own 小塔 runs `opentag app deploy` / `opentag app submit`. Give it the folder (a local path if 小塔 runs on your computer, or a Git repository it can pull), then ask it to deploy, and later to submit to the app market.
+- **No `opentag` CLI on your machine:** you write and test the app locally; your own 小塔 runs `opentag app deploy` / `opentag app submit`. Recommended: push the code to GitHub, tell 小塔 「连接 GitHub」 (connect GitHub) once, then ask it to pull the latest code and deploy, and later to submit to the app market. Any other hand-off works as long as 小塔 gets the latest code (a local path, a zip in chat).
 - **Examples:** `examples/xiaota-daka` (reminders + habit check-ins) and `examples/meiri-baoji` (workouts, meals, sleep, leaderboard) are complete apps: Skill, web page, MCP and database migrations, with tests.
 - **Claude Code:** `/plugin marketplace add first-tree-ai/xiaota-app-guide`, then `/plugin install xiaota-app-guide@xiaota-app-guide`. Turn on auto-update once: `/plugin` → Marketplaces → `xiaota-app-guide` → Enable auto-update.
-- **Codex:** clone the repo, reference `skills/skill-development/SKILL.md` from your project's `AGENTS.md`, and run `git pull` in the clone before each task.
-- **ChatGPT:** upload `SKILL.md` and `references/*.md` to a Project; re-upload when `CHANGELOG.md` shows a new version.
+- **Codex, DeepSeek and other agents:** install `skills/skill-development/` as a skill (Codex reads `~/.agents/skills/` and `.agents/skills/`; DeepSeek follows the agent you run it in), `git pull` the clone before each task. Steps and prompts: `references/other-agents.md`.
