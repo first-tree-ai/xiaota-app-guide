@@ -1,7 +1,7 @@
 ---
 name: skill-development
 title: 小塔应用开发指南
-version: 1.5.0
+version: 1.5.1
 description: "帮主人做应用：开发、试用、上线、分享、提交到应用市场。一个应用可以有聊天里用的部分、网页和小塔用的工具，用户确认一次就全部打开。主人想做应用、网站、网页、H5、工具、表单、留言板、打卡、排行榜、看板，想存数据、部署上线、要一个网址，或想把一件事做成应用、改应用、分享给别人用、发布到应用市场时，先读这个。例如：做个小程序、开发小程序、做个网页、做个应用、做个技能、写个 skill、做个 MCP、上线、部署、数据库、发布。由平台托管，不需要 Vercel 或 Turso 账号。Use when building, testing, deploying, sharing or publishing a Skill, a mini app or web app, or an MCP server."
 ---
 
@@ -22,6 +22,8 @@ description: "帮主人做应用：开发、试用、上线、分享、提交到
 完整的例子：[小塔打卡](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/xiaota-daka)（简单）和[每日薄肌](https://github.com/first-tree-ai/xiaota-app-guide/tree/main/examples/meiri-baoji)（较大），都是技能 + 网页 + MCP + 数据库，带测试。
 
 能少做就少做：只写技能文档够用，就不做小程序和 MCP。问主人要不要一个能点开的网页（看记录、填表、点按钮），不问做技能还是小程序。
+
+技能里写原则，不写台词；让小塔少问、不重复问、先给有用的。怎么写见 [references/skill.md](references/skill.md#技能里怎么写小塔说的话)。
 
 **跟主人和用户只说「应用」「应用市场」**，不说技能、Skill、小程序、Mini App、MCP、技能市场、registry。要区分时说「在聊天里用的部分」「网页」，小塔用的工具不用提。上面这张表和下面的命令是给你自己看的。
 
