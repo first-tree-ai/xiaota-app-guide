@@ -1,7 +1,7 @@
 ---
 name: skill-development
 title: 小塔应用开发指南
-version: 1.5.2
+version: 1.5.3
 description: "帮主人做应用：开发、试用、上线、分享、提交到应用市场。一个应用可以有聊天里用的部分、网页和小塔用的工具，用户确认一次就全部打开。主人想做应用、网站、网页、H5、工具、表单、留言板、打卡、排行榜、看板，想存数据、部署上线、要一个网址，或想把一件事做成应用、改应用、分享给别人用、发布到应用市场时，先读这个。例如：做个小程序、开发小程序、做个网页、做个应用、做个技能、写个 skill、做个 MCP、上线、部署、数据库、发布。由平台托管，不需要 Vercel 或 Turso 账号。Use when building, testing, deploying, sharing or publishing a Skill, a mini app or web app, or an MCP server."
 ---
 

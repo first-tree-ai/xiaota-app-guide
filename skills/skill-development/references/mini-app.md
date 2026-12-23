@@ -247,9 +247,12 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
 
 ## Who can open it
 
-- The address is the one `opentag app create` / `opentag app show` prints: `https://<slug>.apps.xiaota.me`. Always
-  send that address, never the `*.vercel.app` origin:
-  it bypasses the gateway (no identity, `/mcp` refused) and does not load in mainland China.
+- **The link you send is the `Link` (or `Test link`) that `opentag app deploy` prints**: the app's page (`…/s/<app>`),
+  with its icon, its introduction and the way into the web page. If you no longer have it, `opentag app show <app>`
+  prints it again.
+- The web page's own address, `https://<slug>.apps.xiaota.me`, is for your checks, even when `opentag app create` or
+  `opentag app visibility` prints it as the link to send. Never use the `*.vercel.app` origin, not even to check: it
+  bypasses the gateway (no identity, `/mcp` refused) and does not load in mainland China.
 - New apps are **private**: only your owner (and their own Agents) can use them, with nothing to tap. Once your owner
   agrees (see [SKILL.md](../SKILL.md#私有和公开)), `opentag app visibility <app> shared` lets in anyone with the link,
   after signing in and tapping 「开始使用」 once (at most 100 people while the app is unreviewed). Anyone else who opens
@@ -272,7 +275,8 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
    against `http://localhost:3000`. Without `TURSO_*` the app uses `local.db`. Pages work on a phone screen first
    (single column, big buttons, `viewport` meta) and inside WeChat's browser.
 2. **Create the database** (one per app): `opentag db create <app-name>`.
-3. **Create the app**: `opentag app create <name> [--slug <subdomain>]`. The address is shown right away.
+3. **Create the app**: `opentag app create <name> [--slug <subdomain>]`. It shows the web page's address right
+   away; that one is for your checks, and the link to send comes from the deploy in step 5.
 4. **Bind the database**: `opentag app db bind <app> <db>` (no prefix: migrations run on this one). Other secrets:
    `opentag app env set <app> KEY --value-stdin`.
 5. **Deploy app and Skill together**: `opentag app deploy <app> <folder>` (the folder holding `skill/` and `app/`). It
@@ -280,10 +284,12 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
    one link to send the owner. A failed build prints the end of its log: fix and run it again. Env changes and new
    bindings take effect on the next deploy. For a quick look at the data:
    `opentag db exec <db> --sql "select name from sqlite_master where type='table'"`.
-6. **Check it** at its address (`opentag app show <app>`), then send the link to the user in the same reply ([SKILL.md](../SKILL.md#一个应用是一套)). Calls without a
+6. **Check it** at the web page's address (`opentag app show <app>` shows it), then send the user the link the deploy
+   printed, in the same reply ([SKILL.md](../SKILL.md#一个应用是一套)). Calls without a
    sign-in get the gateway's sign-in, so check pages with the browser tool. When it answers with an error, run
    `opentag app logs <app> --wait 30s` in the background and call the app meanwhile: logs are live only.
-7. **Share it** if others should use it: ask your owner, then `opentag app visibility <app> shared` and send the printed link.
+7. **Share it** if others should use it: ask your owner, then `opentag app visibility <app> shared`, and send
+   the same link the deploy printed.
 
 Later changes: edit, test locally, raise `version` in `skill/SKILL.md`, deploy again and let the owner try it, then
 submit (`opentag app submit <app> --changelog "…"`, see [SKILL.md](../SKILL.md#应用审核)). Once the app is in the app
@@ -298,15 +304,17 @@ An app 小塔 should use comes with a Skill in `skill/` whose `required-mini-app
 says, in this order:
 
 1. When to use the app (in `description`).
-2. How people open it: the address, which 小塔 sends in chat.
+2. How people open it: the app's page (`…/s/<app>`, the `Link` that `opentag app show <app>` prints; never the test
+   link, which ends in `/test`), which 小塔 sends in chat. The web page's own address is only for a link straight to one
+   view inside it (`https://<slug>.apps.xiaota.me/#week`).
 3. How 小塔 uses it: what people say → which tool; what each error code means (`NOT_LINKED`: send your owner the app's
-   address to open and tap 「开始使用」; `RATE_LIMITED`: try again later).
+   page to open and tap 「开始使用」; `RATE_LIMITED`: try again later).
 
 Technical details are for 小塔 only; people hear results.
 
 ## Before you send the link
 
-- [ ] Opening the address signed out leads to sign-in; after 「开始使用」 the app opens and its `/mcp` is on the owner's 小塔.
+- [ ] Opening the web page's address signed out leads to sign-in; after 「开始使用」 the app opens and its `/mcp` is on the owner's 小塔.
 - [ ] `/mcp` without a token answers `401` (the gateway); a forged `X-OpenTag-Identity` header counts as anonymous.
 - [ ] Ordinary writes at the gateway address pass CSRF; signed out, writes answer 401; nobody can change another
       person's data.
