@@ -32,7 +32,7 @@ npm run dev:gateway    # http://localhost:3000，模拟平台网关（本地用�
 
 1. 换成你自己的名字：应用名、数据库名、MCP 名、技能名用同一个（示例里都是 `xiaota-daka`，应用市场里全局唯一，要换掉），表前缀也可以跟着改。
 2. `opentag db create`、`opentag app create`、`opentag app db bind`，然后 `opentag app deploy <app> <folder>`：平台先跑 `app/migrations/` 里新的文件，再部署 `app/`，并把 `skill/` 作为测试版装上。
-3. 把 `skill/SKILL.md` 里的应用地址和 MCP 地址换成 `opentag app show` 给出的地址（`https://<slug>.apps.xiaota.me`、`…/mcp`），再部署一次。
+3. 把 `skill/SKILL.md` 里发给主人的链接换成 `opentag app deploy` 打印的 `Link`（应用页），MCP 地址换成 `https://<slug>.apps.xiaota.me/mcp`（网页地址看 `opentag app show`），再部署一次。
 4. 部署后跑冒烟测试：`node scripts/smoke.js https://<slug>.apps.xiaota.me`。
 
 示例的 `skill/SKILL.md` 用 `required-mcp` 指向应用自己的 `https://<slug>.apps.xiaota.me/mcp`（`auth: opentag-agent`），平台同样认作这个应用自带的 MCP；新写的应用按指南用更短的 `required-mini-app: <slug>`。

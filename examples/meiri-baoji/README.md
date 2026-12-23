@@ -39,7 +39,7 @@ cd .. && python3 -m unittest discover -s tests
 把整个 `meiri-baoji/` 文件夹交给你的小塔，说「把这个文件夹部署成应用」。小塔按[指南的部署步骤](../../skills/skill-development/references/mini-app.md)做：建库、建应用、绑库，然后 `opentag app deploy <app> <folder>`，平台先跑 `app/migrations/` 里新的文件再部署。
 
 - 换成你自己的名字：示例的应用叫 `meiri-baoji`，MCP 叫 `xiaota-meiri-baoji`（历史原因没统一；新应用请按指南用同一个名字），技能名在应用市场全局唯一，要换掉。
-- 把 `skill/SKILL.md` 里的应用地址和 MCP 地址换成 `opentag app show` 给出的 `https://<slug>.apps.xiaota.me`。
+- 把 `skill/SKILL.md` 里的网页地址和 MCP 地址换成 `opentag app show` 给出的 `https://<slug>.apps.xiaota.me`。这里的网页地址只用来直达网页里的某一处（如 `#plan`）；让人试用、分享应用时，发 `opentag app deploy` 打印的 `Link`（应用页）。
 - 迁移只追加：要改表就加 `0005_….sql`，不要改已经跑过的文件。
 
 示例的 `skill/SKILL.md` 用 `required-mcp` 指向应用自己的 `https://<slug>.apps.xiaota.me/mcp`（`auth: opentag-agent`），平台同样认作这个应用自带的 MCP；新写的应用按指南用更短的 `required-mini-app: <slug>`。
