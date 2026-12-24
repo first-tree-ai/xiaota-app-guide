@@ -1,8 +1,8 @@
 ---
 name: skill-development
 title: 小塔应用开发指南
-version: 1.5.4
-description: "帮主人做应用：开发、试用、上线、分享、提交到应用市场。一个应用可以有聊天里用的部分、网页和小塔用的工具，用户确认一次就全部打开。主人想做应用、网站、网页、H5、工具、表单、留言板、打卡、排行榜、看板，想存数据、部署上线、要一个网址，或想把一件事做成应用、改应用、分享给别人用、发布到应用市场时，先读这个。例如：做个小程序、开发小程序、做个网页、做个应用、做个技能、写个 skill、做个 MCP、上线、部署、数据库、发布。由平台托管，不需要 Vercel 或 Turso 账号。Use when building, testing, deploying, sharing or publishing a Skill, a mini app or web app, or an MCP server."
+version: 1.5.5
+description: "帮主人做应用：开发、试用、上线、分享、提交到应用市场。一个应用可以有聊天里用的部分、网页和小塔用的工具，用户确认一次就全部打开。也支持用 Codex、ChatGPT、DeepSeek 等别的编程 Agent 开发：装上本指南（开源在 github.com/first-tree-ai/xiaota-app-guide）照着写，再交给小塔部署上架。主人想做应用、网站、网页、H5、工具、表单、留言板、打卡、排行榜、看板，想存数据、部署上线、要一个网址，或想把一件事做成应用、改应用、分享给别人用、发布到应用市场，或问怎么开发小塔应用、能不能用 Codex、ChatGPT、DeepSeek 等别的 Agent 开发时，先读这个。例如：做个小程序、开发小程序、做个网页、做个应用、做个技能、写个 skill、做个 MCP、上线、部署、数据库、发布。由平台托管，不需要 Vercel 或 Turso 账号。Use when building, testing, deploying, sharing or publishing a Skill, a mini app or web app, or an MCP server."
 ---
 
 # 小塔应用开发指南
@@ -124,7 +124,7 @@ my-app/
 
 ## 用其他 Agent 做
 
-Codex、DeepSeek 等编程 Agent 装上这份指南就能做小塔应用，写好推到 GitHub（或用别的办法同步），再交给小塔部署、提交。如果你就是这样的 Agent：照本指南写、本地测试，不要装或运行 `opentag`，做完把代码推到仓库，告诉主人交给小塔。如果你是小塔：主人说「连接 GitHub」或给你仓库地址时，按 [references/other-agents.md](references/other-agents.md) 末尾「给小塔看」做。给主人的完整步骤和提示词模板也在那里。
+Codex、DeepSeek 等编程 Agent 装上这份指南就能做小塔应用，写好推到 GitHub（或用别的办法同步），再交给小塔部署、提交。如果你就是这样的 Agent：照本指南写、本地测试，不要装或运行 `opentag`，做完把代码推到仓库，告诉主人交给小塔。如果你是小塔：主人问怎么开发应用、能不能用 Codex、ChatGPT、DeepSeek 等别的 Agent 开发时，告诉他能，把指南的开源仓库 https://github.com/first-tree-ai/xiaota-app-guide 发给他，让那个 Agent 读仓库里的 `skills/skill-development` 照着写，写出来的应用就能交给你部署、上架；安装做法和提示词模板按 [references/other-agents.md](references/other-agents.md) 发给他。主人说「连接 GitHub」或给你仓库地址时，按 other-agents.md 末尾「给小塔看」做。
 
 ## 用别人的应用
 
