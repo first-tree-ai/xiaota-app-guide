@@ -104,10 +104,10 @@ on the app's home page after they confirm.
 A Mini App's `/mcp` gets one identity, chosen by `mcp-identity` in its Skill's `SKILL.md` (see the MCP table there) and
 enforced by the gateway: `owner` (the default, almost always right: 小塔 acts for the person who confirmed, and a 小塔
 calling in its own name is refused), `agent` (小塔 in its own name; rare, e.g. a leaderboard between 小塔) or `none`
-(no identity; anyone may call a shared app's MCP). It is reviewed and released with the Skill version. There is no
-command for it: a Mini App without a Skill cannot change it. Keep the `caller.kind` checks in the tools
-anyway, refuse when the 小塔 ID is empty (a person's own client), and rate-limit public tools by `caller.sub`. The app
-must be `shared` for other people's 小塔 to reach it.
+(no identity; anyone may call the MCP of an app that is not private). It is reviewed and released with the Skill
+version. There is no command for it: a Mini App without a Skill cannot change it. Keep the `caller.kind` checks in the
+tools anyway, refuse when the 小塔 ID is empty (a person's own client), and rate-limit public tools by `caller.sub`. Other
+people's 小塔 cannot reach a private app: it has to be shared or in the app market.
 
 ## An MCP on your own server
 
