@@ -213,8 +213,8 @@ Handle errors separately so a failed notification cannot undo the completed task
 ### Test and troubleshoot
 
 [Deploy the app and Skill together](#steps). The user must authorize the app and enable the matching version
-on their main 小塔. For a draft, have the tester install it from the test link. An existing Skill linked to
-the publisher's own Mini App through its gateway `required-mcp` can use that link.
+on their main 小塔. For a draft, have the tester install it from the link the deploy printed. An existing
+Skill linked to the publisher's own Mini App through its gateway `required-mcp` can use that link.
 
 | Result | What to do |
 | --- | --- |
@@ -263,8 +263,8 @@ If you use Hono's `csrf()`, accept both the gateway address and the origin the a
   them to open the link in WeChat.
 - **「开始使用」.** The first time a person opens someone else's app they see one page: its icon, name and developer,
   what it learns about them (nickname, avatar and user ID), and 「开始使用」 or 「拒绝」. 「开始使用」 also lets their own
-  小塔 use the app as them, and installs the app's Skill when a released one declares it. The developer is never asked
-  about their own app.
+  小塔 use the app as them, and installs the app's Skill: the released version, or the newest test version while
+  the app is not in the app market. The developer is never asked about their own app.
 - **No anonymous access yet.** For a shared app every request needs a signed-in person: page loads go to sign-in,
   anything else gets `401`. Webhooks, scheduled calls, iPhone Shortcuts and guest share links can't reach the app,
   and `vercel.json` `crons` are removed. Design without them for now, and tell the user if their idea depends on one.
